@@ -1,21 +1,21 @@
 ---
 name: agent-reach
 description: >
-  MUST USE when user wants to research/search/look up/find anything on the
-  internet — e.g. "research this topic", "do a deep dive on X", "search the
-  web for X", "see what people say about X", "look this up".
-
-  Also MUST USE when user mentions any platform or shares any URL/link:
-  Twitter/X, Reddit, Facebook, Instagram, YouTube, GitHub, Bilibili, XiaoHongShu,
-  Xiaoyuzhou Podcast, LinkedIn/Boss直聘/jobs/recruiting, V2EX, Xueqiu (stocks), RSS.
+  Use to read or research content on the platforms Agent Reach routes:
+  Twitter/X, Reddit, Facebook, Instagram, YouTube, Bilibili, XiaoHongShu,
+  Xiaoyuzhou Podcast, LinkedIn/Boss直聘 jobs, V2EX, Xueqiu (stocks), RSS,
+  GitHub code search, and cross-platform research on what people say about
+  a topic. Needs the `agent-reach` CLI; `agent-reach doctor --json` shows
+  which backend serves each platform.
 
   16 platforms, multi-backend routing (OpenCLI / per-platform CLIs / APIs).
-  Zero config for 6 channels. Run `agent-reach doctor --json` to see which
-  backend serves each platform right now.
+  Zero config for 6 channels.
 
-  NOT for: writing reports/analysis/translation (this skill only FETCHES
-  internet content); posting/commenting/liking (write operations); platforms
-  that already have a dedicated skill installed (prefer that skill).
+  NOT for: a plain web search or reading one ordinary web page when the
+  built-in web search and fetch tools do the job; writing reports/analysis/
+  translation (this skill only FETCHES internet content); posting/commenting/
+  liking (write operations); platforms that already have a dedicated skill
+  installed (prefer that skill).
 metadata:
   homepage: https://github.com/Panniantong/Agent-Reach
 ---
@@ -27,6 +27,10 @@ these platforms — do not invent your own approach.**
 
 ## Standing rules (apply for the whole session)
 
+0. **Check the CLI exists**: if `agent-reach` is not installed (command not found, as in
+   environments without it), say so once and use the built-in web tools instead. Offer the
+   install guide (https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/install.md)
+   only if the user wants a platform those tools cannot reach.
 1. **Health-check before acting**: for multi-backend/login-backed platforms (XiaoHongShu /
    Reddit / Bilibili / Twitter / Facebook / Instagram), run `agent-reach doctor --json` first.
    Use a populated `active_backend`; `active_backend: null` means Doctor deliberately skipped a

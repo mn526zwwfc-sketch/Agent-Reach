@@ -1,20 +1,17 @@
 ---
 name: agent-reach
 description: >
-  MUST USE when user wants to 调研/research/搜索/search/查/找/look up anything
-  on the internet — e.g. 全网调研 X / 帮我调研一下 X / 查一下 X / 搜搜 X /
-  看看大家怎么评价 X / X 上有什么讨论 / research this topic。
-
-  Also MUST USE when user mentions any platform or shares any URL/链接:
-  小红书/xiaohongshu/xhs, Twitter/推特/X, B站/bilibili, Reddit, Facebook,
-  Instagram, V2EX, LinkedIn/领英/Boss直聘/招聘/求职/jobs, YouTube, GitHub code search, 小宇宙播客,
-  雪球/股票行情, RSS feeds, or any web URL.
+  用于读取或调研 Agent Reach 支持的平台内容：小红书/xiaohongshu/xhs、Twitter/推特/X、
+  B站/bilibili、Reddit、Facebook、Instagram、V2EX、LinkedIn/领英/Boss直聘/招聘/求职、
+  YouTube、小宇宙播客、雪球/股票行情、RSS、GitHub 代码搜索，以及「看看大家怎么评价 X /
+  X 上有什么讨论」这类跨平台调研。Use to read or research content on these platforms.
+  需要 `agent-reach` CLI；`agent-reach doctor --json` 显示每个平台当前用哪个后端。
 
   16 platforms, multi-backend routing (OpenCLI / per-platform CLIs / APIs).
-  Zero config for 6 channels. Run `agent-reach doctor --json` to see which
-  backend serves each platform right now.
+  Zero config for 6 channels.
 
-  NOT for: 写报告/数据分析/翻译等内容加工（本 skill 只负责从互联网获取内容）；
+  NOT for: 普通网页搜索或读取单个普通网页（内置的 web search / fetch 够用时用内置工具）；
+  写报告/数据分析/翻译等内容加工（本 skill 只负责从互联网获取内容）；
   发帖/评论/点赞等写操作；已有专门 skill 的平台（先用专门 skill）。
 
   【路由方式】SKILL.md 包含路由表和常用命令，复杂场景需按需阅读对应分类的 references/*.md。
@@ -29,6 +26,9 @@ metadata:
 
 ## 常驻规则（全程适用）
 
+0. **先确认 CLI 存在**：没有安装 `agent-reach`（command not found）时，说明一次，改用内置的
+   web 工具。只有用户需要内置工具到不了的平台时，才提供安装指南
+   （https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/install.md）。
 1. **动手前先体检**：多后端/登录态平台（小红书/Reddit/B站/Twitter/Facebook/Instagram/Boss直聘）先跑
    `agent-reach doctor --json`。`active_backend` 有值时按它选命令组；`active_backend: null`
    表示 Doctor 为避免触发浏览器 Cookie 读取或远端写入而没有做实时验证，不代表后端不存在。
